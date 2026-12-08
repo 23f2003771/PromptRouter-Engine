@@ -20,14 +20,21 @@ class _Choice(BaseModel):
     message: _Message
 
 
-class _Usage(BaseModel):
+class _PromptTokensDetails(BaseModel):
+    cached_tokens: int = Field(default=0, ge=0)
+
+
+class Usage(BaseModel):
+    prompt_tokens: int = Field(ge=0)
+    completion_tokens: int = Field(ge=0)
     total_tokens: int = Field(ge=0)
+    prompt_tokens_details: _PromptTokensDetails | None = None
 
 
 class Completion(BaseModel):
     model: str
     choices: list[_Choice] = Field(min_length=1)
-    usage: _Usage
+    usage: Usage
 
 
 def complete(prompt: str, model: str) -> Completion:

@@ -33,7 +33,7 @@ def route_task(request: TaskRequest):
 
     return RoutingResponse(
         original_prompt=request.prompt,
-        routed_model=result.get("selected_model", "blocked"),
+        routed_model=result.get("served_model", result.get("selected_model", "blocked")),
         response_text=result.get("response_text", ""),
         task_type=result.get("task_type"),
         inference_mode=inference_mode,

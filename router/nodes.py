@@ -145,9 +145,10 @@ def generate_response(state: RouterState) -> RouterState:
     if state.get("live_inference"):
         completion = complete(prompt, model)
         return {
-            "selected_model": completion.model,
+            "served_model": completion.model,
             "response_text": completion.choices[0].message.content,
             "tokens_used": completion.usage.total_tokens,
+            "usage": completion.usage,
         }
 
     task_type = state.get("task_type", "fallback_cheapest")

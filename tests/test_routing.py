@@ -38,7 +38,7 @@ class RoutingTests(unittest.TestCase):
                     json={
                         "model": f"{model}-revision",
                         "choices": [{"message": {"content": "Provider answer"}}],
-                        "usage": {"total_tokens": 23},
+                        "usage": {"prompt_tokens": 17, "completion_tokens": 6, "total_tokens": 23},
                     },
                 )
                 response = self.route(prompt)

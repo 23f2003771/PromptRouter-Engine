@@ -183,6 +183,29 @@ if response.cost_saved is not None:
 
 ## 🔬 Reproducing the Benchmarks
 
+### Live answer quality and inference cost
+
+Set `PROMPTROUTER_OPENAI_API_KEY` in your private `.env` and run this command from the repository root.
+
+```bash
+TYPESAFE_API_KEY='' python -m benchmark.evaluate_live --limit 100 > live-results.json
+```
+
+This samples the pinned [GSM8K test split](https://github.com/openai/grade-school-math) with seed 42
+and sends the same prompts through the local routing policy, always-budget, and
+always-premium strategies. It makes up to three paid requests per question.
+Use `--limit 3` for a quick live check. The live benchmark uses the default
+`gpt-4.1-mini` and `gpt-4.1` configuration.
+
+Each strategy reports exact numeric accuracy, p95 latency, and model cost
+calculated from provider-reported input, cached input, and output tokens at the
+listed prices. Router latency includes its guardrail and classifier. The
+benchmark uses local heuristics to avoid additional classifier API charges.
+Blocked questions count against accuracy. An inference error stops the run
+so the three strategies are compared on the same completed sample.
+
+### Original routing and guardrail experiments
+
 All evaluation data and test runners are reproducible:
 
 ```bash

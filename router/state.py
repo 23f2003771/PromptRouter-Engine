@@ -1,5 +1,7 @@
 from typing import TypedDict
 
+from router.provider import Usage
+
 
 class RouterState(TypedDict, total=False):
     """
@@ -12,8 +14,10 @@ class RouterState(TypedDict, total=False):
     is_blocked: bool        # whether prompt injection was detected
     task_type: str          # classified category: "code", "creative", "factual", etc.
     selected_model: str     # which model got picked by the router
+    served_model: str       # provider-reported model ID
     response_text: str      # LLM response
     tokens_used: int
+    usage: Usage
     estimated_cost: float
     cost_saved: float       # savings compared to default expensive model
     latency_ms: float       # execution time in ms
