@@ -1,4 +1,5 @@
 fastapi
+httpx
 typesafe-sdk
 uvicorn
 pydantic

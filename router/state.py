@@ -7,6 +7,7 @@ class RouterState(TypedDict, total=False):
     TypedDict keeps it lightweight and fast inside the graph nodes.
     """
     prompt: str
+    live_inference: bool    # opt in per request so existing benchmarks stay simulated
     safety_score: float     # prompt injection score on 1-5 scale (<= 2 is safe, > 2 is blocked)
     is_blocked: bool        # whether prompt injection was detected
     task_type: str          # classified category: "code", "creative", "factual", etc.

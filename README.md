@@ -141,6 +141,21 @@ python -m uvicorn main:app --port 8000
 ```
 Interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
+### Optional live model inference
+
+The API starts in simulated mode, so the demo works without an inference key.
+To generate real answers, set `PROMPTROUTER_OPENAI_API_KEY` in your local `.env`
+and restart the server. This sends prompts that pass the guardrail to OpenAI
+and incurs API charges. The live route uses `gpt-4.1-mini` for budget tasks
+and `gpt-4.1` for Tier 1 and Tier 2 tasks. You can override both model IDs
+in `.env`.
+
+Run `python examples/demo.py` to see the task category, selected model,
+inference mode, response, and latency. In live mode, `tokens_used` comes
+from the provider. Live cost fields are `null` until billing is measured.
+The routing benchmarks still simulate downstream generation costs, even
+when TypeSafe is used for live classification.
+
 ---
 
 ## 💻 Using the Python SDK
@@ -158,8 +173,10 @@ response = client.route("Write a Python function to sort a list using quicksort.
 
 print(f"Routed Model : {response.routed_model}")
 print(f"Safety Score : {response.safety_score}")
-print(f"Cost Saved   : ${response.cost_saved}")
+print(f"Mode         : {response.inference_mode}")
 print(f"Tokens Used  : {response.tokens_used}")
+if response.cost_saved is not None:
+    print(f"Est. Savings : ${response.cost_saved:.6f}")
 ```
 
 ---

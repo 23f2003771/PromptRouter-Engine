@@ -1,4 +1,5 @@
 import re
+from router.provider import complete
 from router.state import RouterState
 import router.config as config
 
@@ -125,17 +126,30 @@ def select_model(state: RouterState) -> RouterState:
     Simple tasks get cheap/fast models, while complex tasks get top-tier models.
     """
     task_type = state.get("task_type", "fallback_cheapest")
-    selected = config.MODEL_MAP.get(task_type, "gemini-2.5-flash-lite")
+    if state.get("live_inference"):
+        selected = (
+            config.OPENAI_PREMIUM_MODEL
+            if task_type in config.PREMIUM_TASK_TYPES
+            else config.OPENAI_BUDGET_MODEL
+        )
+    else:
+        selected = config.MODEL_MAP.get(task_type, "gemini-2.5-flash-lite")
     return {"selected_model": selected}
 
 
 def generate_response(state: RouterState) -> RouterState:
-    """
-    Simulates response generation and calculates exact token counts,
-    estimated cost, and how much money is saved vs always calling the flagship baseline.
-    """
-    model = state.get("selected_model", "gemini-2.5-flash-lite")
+    """Generate a live answer or simulate the usage and cost of the selected model."""
+    model = state["selected_model"]
     prompt = state.get("prompt", "")
+
+    if state.get("live_inference"):
+        completion = complete(prompt, model)
+        return {
+            "selected_model": completion.model,
+            "response_text": completion.choices[0].message.content,
+            "tokens_used": completion.usage.total_tokens,
+        }
+
     task_type = state.get("task_type", "fallback_cheapest")
 
     # calculate realistic token count (prompt + estimated output)

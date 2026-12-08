@@ -6,6 +6,22 @@ load_dotenv()
 
 # my API keys
 TYPESAFE_API_KEY = os.getenv("TYPESAFE_API_KEY", "")
+OPENAI_API_KEY = os.getenv("PROMPTROUTER_OPENAI_API_KEY", "").strip()
+OPENAI_BUDGET_MODEL = os.getenv("PROMPTROUTER_OPENAI_BUDGET_MODEL", "gpt-4.1-mini")
+OPENAI_PREMIUM_MODEL = os.getenv("PROMPTROUTER_OPENAI_PREMIUM_MODEL", "gpt-4.1")
+
+PREMIUM_TASK_TYPES = frozenset({
+    "frontier_autonomous",
+    "agentic_orchestration",
+    "reasoning_heavy",
+    "reasoning_premium",
+    "reasoning_expert",
+    "code",
+    "creative",
+    "factual_long_context",
+    "general_premium",
+    "agentic_professional",
+})
 
 # model mapped to each task type
 MODEL_MAP = {

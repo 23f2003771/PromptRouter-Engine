@@ -35,11 +35,15 @@ def main():
         result = client.route(prompt)
         print(f"\nPrompt:       {prompt}")
         print(f"Safety Score: {result.safety_score} / 5.0")
+        print(f"Task Type:    {result.task_type}")
         print(f"Status/Model: {result.routed_model}")
+        print(f"Mode:         {result.inference_mode}")
         print(f"Response:     {result.response_text}")
         print(f"Latency:      {result.latency_ms} ms")
-        print(f"Cost:         ${result.estimated_cost}")
-        print(f"Cost Saved:   ${result.cost_saved}")
+        print(f"Tokens Used:  {result.tokens_used}")
+        if result.estimated_cost is not None and result.cost_saved is not None:
+            print(f"Est. Cost:    ${result.estimated_cost:.6f}")
+            print(f"Est. Savings: ${result.cost_saved:.6f}")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,8 @@ class PromptRouterClient:
         """Send a prompt to my router and get back the model choice, response, and metrics."""
         response = httpx.post(
             f"{self.base_url}/api/route",
-            json={"prompt": prompt}
+            json={"prompt": prompt},
+            timeout=60.0,
         )
+        response.raise_for_status()
         return RoutingResponse(**response.json())
