@@ -44,7 +44,7 @@ PromptRouter implements an upstream security guardrail followed by dynamic routi
     └───────────────┘ └───────────────┘ └─────────────────┘ └──────────────┘ └──────────────────┘
 ```
 
-1. **Adversarial Guardrail Node**: Evaluates prompt injection risk on a 1–5 scale. Prompts scoring > 2.0 are blocked immediately, preventing model compromise and consuming 0 downstream inference tokens.
+1. **Adversarial Guardrail Node**: Evaluates prompt injection risk on a 1–5 scale. Prompts scoring > 2.0 are blocked before generation, consuming 0 downstream inference tokens. In a 500-prompt live TypeSafe evaluation, the screen blocked 113 of 199 labeled injections and allowed all 301 benign prompts.
 2. **Dual-Path Routing Architecture**:
    - **Cloud Semantic Path (TypeSafe SDK)**: Performs semantic classification and probabilistic safety scoring via TypeSafe System One API over public WAN TLS (~835 ms decision latency).
    - **Local Heuristic Fast-Path (In-Memory)**: In-memory regex guardrails and word-boundary keyword routing (~2.5 ms latency, ~400 QPS) for high-throughput testing or when running offline without external API quota.
